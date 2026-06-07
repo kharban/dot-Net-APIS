@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  kharban-admin-api:
+    build:
+      context: ./Kharban-API-Core/Kharban-WebAPI/Kharban-AdminAPI
+      dockerfile: Dockerfile
+    ports:
+      - "5001:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=${DB_CONNECTION_STRING}
+      - AppSettings__Secret=${JWT_SECRET}
+      - AppSettings__SiteUrl=${SITE_URL}
+      - AppSettings__DKR_MAIL=${SMTP_CONFIG}
+      - AppSettings__S3BucketName=${S3_BUCKET_NAME}
+      - PushNotifications__PublicKey=${FCM_PUBLIC_KEY}
+      - PushNotifications__PrivateKey=${FCM_PRIVATE_KEY}
+      - Cors__AllowedOrigins__0=${CORS_ORIGIN:-https://kharban.net}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  kharban-web-api:
+    build:
+      context: ./Kharban-API-Core/Kharban-WebAPI/Kharban-WebAPI
+      dockerfile: Dockerfile
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=${DB_CONNECTION_STRING}
+      - AppSettings__Secret=${JWT_SECRET}
+      - AppSettings__SiteUrl=${SITE_URL}
+      - AppSettings__DKR_MAIL=${SMTP_CONFIG}
+      - AppSettings__S3BucketName=${S3_BUCKET_NAME}
+      - PushNotifications__PublicKey=${FCM_PUBLIC_KEY}
+      - PushNotifications__PrivateKey=${FCM_PRIVATE_KEY}
+      - Cors__AllowedOrigins__0=${CORS_ORIGIN:-https://kharban.net}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
