@@ -64,6 +64,7 @@ namespace Kharban_WebAPI
             SiteKey.ConfigureConnectionString(Configuration.GetSection("ConnectionStrings"));
             SiteKey.ConfigurePushNotification(Configuration.GetSection("PushNotifications"));
             SiteKey.ConfigureAppSettings(Configuration.GetSection("AppSettings"));
+            SiteKey.ConfigureTapPayments(Configuration.GetSection("TapPayments"));
 
             // configure DI for application services
             services.AddScoped<IUserService, UserService>();

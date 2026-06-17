@@ -42,5 +42,40 @@ namespace Kharban_WebAPI.Helper
         }
         public static string ConnectionString => _configureConnectionString["DevelopmentConnectionString"];
         #endregion ConnectionString Reading End
+
+        #region Tap Payments Reading Start
+        private static IConfigurationSection _configureTapPayments;
+        public static void ConfigureTapPayments(IConfigurationSection configureTapPayments)
+        {
+            _configureTapPayments = configureTapPayments;
+        }
+
+        public static string TapApiBaseUrl =>
+            string.IsNullOrEmpty(_configureTapPayments?["ApiBaseUrl"])
+                ? "https://api.tap.company/v2/"
+                : _configureTapPayments["ApiBaseUrl"];
+
+        // Secret key is read from the environment first so it never has to be
+        // committed to source control / appsettings in plaintext.
+        public static string TapSecretKey =>
+            Environment.GetEnvironmentVariable("TAP_SECRET_KEY") ?? _configureTapPayments?["SecretKey"];
+
+        public static string TapPublicKey =>
+            Environment.GetEnvironmentVariable("TAP_PUBLIC_KEY") ?? _configureTapPayments?["PublicKey"];
+
+        public static string TapCurrency =>
+            string.IsNullOrEmpty(_configureTapPayments?["Currency"]) ? "SAR" : _configureTapPayments["Currency"];
+
+        public static string TapRedirectBaseUrl => _configureTapPayments?["RedirectBaseUrl"];
+
+        public static decimal TapDefaultPlatformFee
+        {
+            get
+            {
+                decimal.TryParse(_configureTapPayments?["DefaultPlatformFee"], out var fee);
+                return fee;
+            }
+        }
+        #endregion Tap Payments Reading End
     }
 }

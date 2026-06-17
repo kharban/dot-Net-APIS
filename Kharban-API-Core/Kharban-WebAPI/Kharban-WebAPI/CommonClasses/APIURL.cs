@@ -69,6 +69,12 @@ namespace Kharban_WebAPI
         public const string Mark_FAVOURITE_LOCATION = "markFavouriteLocation";
         public const string All_PROVIDER_CANCEL_BOOKING = "saveBookingCancelByAllProvider";
 
-
+        // Tap Payments gateway endpoints
+        public const string CREATE_PLATFORM_FEE_CHARGE = "createPlatformFeeCharge";
+        public const string CREATE_BOOKING_PAYMENT = "createBookingPayment";
+        public const string GET_PAYMENT_STATUS = "getPaymentStatus";
+        public const string REFUND_PLATFORM_FEE = "refundPlatformFee";
+        public const string TAP_WEBHOOK = "tapWebhook";
+        public const string TAP_REDIRECT = "tapRedirect";
     }
 }
